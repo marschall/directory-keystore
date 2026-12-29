@@ -1,5 +1,6 @@
 package com.github.marschall.directorykeystore;
 
+import static org.assertj.core.api.Assumptions.assumeThat;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
@@ -20,7 +21,7 @@ class DirectoryCertStoreTests {
   @Test
   void etcSslCerts() throws GeneralSecurityException {
     Path etcSslCerts = Paths.get("/etc/ssl/certs");
-    assumeTrue(Files.exists(etcSslCerts));
+    assumeThat(etcSslCerts).isNotEmptyDirectory();
 
     this.checkCertStoreDirectory(etcSslCerts);
   }

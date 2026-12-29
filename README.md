@@ -1,4 +1,4 @@
-Directory Keystore [![Maven Central](https://maven-badges.herokuapp.com/maven-central/com.github.marschall/directory-keystore/badge.svg)](https://maven-badges.herokuapp.com/maven-central/com.github.marschall/directory-keystore) [![Javadocs](https://www.javadoc.io/badge/com.github.marschall/directory-keystore.svg)](https://www.javadoc.io/doc/com.github.marschall/directory-keystore)
+Directory Keystore [![Maven Central](https://img.shields.io/maven-central/v/com.github.marschall/directory-keystore?color=31c653&label=maven%20central)](https://central.sonatype.com/artifact/com.github.marschall/directory-keystore) [![JavaDoc](https://www.javadoc.io/badge/com.github.marschall/directory-keystore.svg?color=31c653)](https://www.javadoc.io/doc/com.github.marschall/directory-keystore)  [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/marschall/directory-keystore/badge)](https://scorecard.dev/viewer/?uri=github.com/marschall/directory-keystore)
 ==================
 
 
