@@ -1,9 +1,8 @@
 package com.github.marschall.directorykeystore;
 
 import static java.util.stream.Collectors.toList;
-import static org.hamcrest.MatcherAssert.assertThat;
-import static org.hamcrest.Matchers.emptyArray;
-import static org.hamcrest.Matchers.not;
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assumptions.assumeThat;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -46,7 +45,7 @@ class DirectoryKeystoreTests {
   @Test
   void etcSslCerts() throws GeneralSecurityException, IOException {
     Path etcSslCerts = Paths.get("/etc/ssl/certs");
-    assumeTrue(Files.exists(etcSslCerts));
+    assumeThat(etcSslCerts).isNotEmptyDirectory();
 
     this.checkKeystoreDirectory(etcSslCerts);
   }
@@ -185,7 +184,7 @@ class DirectoryKeystoreTests {
 
     Certificate[] certificateChain = keyStore.getCertificateChain("cert");
     assertNotNull(certificateChain);
-    assertThat(certificateChain, not(emptyArray()));
+    assertThat(certificateChain).isNotEmpty();
   }
 
   private Certificate loadCertificate(Path certificateFile) throws IOException, GeneralSecurityException {

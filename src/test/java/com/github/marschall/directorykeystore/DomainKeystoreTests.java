@@ -1,8 +1,6 @@
 package com.github.marschall.directorykeystore;
 
-import static org.hamcrest.Matchers.greaterThan;
-import static org.hamcrest.Matchers.hasSize;
-import static org.hamcrest.junit.MatcherAssert.assertThat;
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.IOException;
@@ -41,7 +39,7 @@ class DomainKeystoreTests {
       // travis system_truststore debian:digicert_global_root_ca.pem
       assertTrue(keyStore.isCertificateEntry("system_truststore digicertglobalrootca [jdk]"), () -> "alias missing from: " + aliases); // from the JDK truststore
     }
-    assertThat(aliases, hasSize(greaterThan(10))); // from the JDK truststore
+    assertThat(aliases).hasSizeGreaterThan(10); // from the JDK truststore
   }
 
 }
